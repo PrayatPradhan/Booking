@@ -44,6 +44,7 @@ docs/       ROADMAP.md, adr/
 - Never log secrets or PII. Use structured logging templates, not string interpolation.
 - Money is `decimal` with an explicit ISO currency code (MVP accepts INR only); time comes from `TimeProvider`, never `DateTime.Now`.
 - Product decisions and invariants live in `docs/01-requirements.md`; module boundaries in `docs/02-bounded-contexts.md`. Do not contradict them without an ADR.
+- Domain model, state machines and where each invariant is enforced: `docs/03-domain-model.md`. Seat claiming uses one atomic conditional UPDATE with `SKIP LOCKED` (ADR-0002); never add app-level seat locks or blocking row locks.
 - Nullable reference types on; warnings are errors.
 
 ## Testing rules
