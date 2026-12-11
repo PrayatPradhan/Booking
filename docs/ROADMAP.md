@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current position:** Commit 1 done (awaiting user commit). Next: Commit 2.
+**Current position:** Commit 2 done (awaiting user commit). Next: Commit 3.
 
 Rules: one concept per commit; each builds and passes tests; the user commits.
 Plans change: if a commit is too big we split it, and we add what we discover.
@@ -8,7 +8,7 @@ Plans change: if a commit is too big we split it, and we add what we discover.
 ## Phase 0: Foundations (think before coding)
 - [x] 1. `chore: init repo, CLAUDE.md, ROADMAP, .gitignore, .editorconfig`
   Why: conventions written down first make every later review about design, not style.
-- [ ] 2. `docs: requirements, bounded contexts, ADR-0001 (modular monolith)`
+- [x] 2. `docs: requirements, bounded contexts, ADR-0001 (modular monolith)`
   Why: boundaries are the hardest thing to change later; decide them while it's free.
 - [ ] 3. `docs: domain model, seat/reservation state machines, ADR-0002 (DB and concurrency strategy)`
   Why: concurrency is a design problem, not a coding trick. Pick the strategy before the code.
@@ -58,6 +58,7 @@ Plans change: if a commit is too big we split it, and we add what we discover.
 ## Phase 5: Events and Payment
 - [ ] 27. `feat(shared): domain events and in-process event bus`
 - [ ] 28. `feat(payment): fake gateway, resilience with Polly (retry, timeout, circuit breaker)`
+- [ ] 28b. (optional stretch) `feat(payment): Razorpay test-mode adapter behind IPaymentGateway`
 - [ ] 29. `feat(booking): order saga, payment failure releases seats`
 - [ ] 30. `feat(notification): ticket confirmation handler`
 - [ ] 31. `feat(shared): transactional outbox and inbox (idempotent consumers)`

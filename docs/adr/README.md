@@ -5,4 +5,4 @@ Copy `0000-template.md` to start a new one.
 
 | ADR | Title | Status |
 |---|---|---|
-| _none yet: ADR-0001 arrives in commit 2_ | | |
+| [0001](0001-modular-monolith.md) | Start as a modular monolith | Accepted |

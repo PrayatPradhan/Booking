@@ -42,7 +42,8 @@ docs/       ROADMAP.md, adr/
 - Dispose what you own; DbContext is scoped; never capture scoped services in singletons.
 - Validate at the boundary (FluentValidation); the domain still protects its own invariants.
 - Never log secrets or PII. Use structured logging templates, not string interpolation.
-- Money is `decimal` with an explicit currency; time comes from `TimeProvider`, never `DateTime.Now`.
+- Money is `decimal` with an explicit ISO currency code (MVP accepts INR only); time comes from `TimeProvider`, never `DateTime.Now`.
+- Product decisions and invariants live in `docs/01-requirements.md`; module boundaries in `docs/02-bounded-contexts.md`. Do not contradict them without an ADR.
 - Nullable reference types on; warnings are errors.
 
 ## Testing rules
