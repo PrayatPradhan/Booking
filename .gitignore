@@ -1,0 +1,62 @@
+# ---- .NET ----
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userprefs
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+*.rsuser
+TestResults/
+coverage/
+*.trx
+*.coverage
+*.coveragexml
+BenchmarkDotNet.Artifacts/
+artifacts/
+project.lock.json
+*.nupkg
+*.snupkg
+
+# ---- Rider / JetBrains ----
+.idea/
+*.sln.iml
+
+# ---- Node / Angular ----
+node_modules/
+web/**/dist/
+web/**/.angular/
+web/**/out-tsc/
+npm-debug.log*
+yarn-error.log*
+
+# ---- Secrets & local config (NEVER commit) ----
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+*.pfx
+*.key
+
+# ---- Docker volumes / local data ----
+.docker-data/
+pgdata/
+*.sqlite
+*.db
+
+# ---- Logs ----
+logs/
+*.log
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Claude Code local state ----
+.claude/settings.local.json

@@ -1,0 +1,57 @@
+# Ticketing: project rules for Claude
+
+Event ticket booking platform, built commit by commit as a teaching project
+(mid-level to senior). Read `docs/ROADMAP.md` first: it holds the plan and the current position.
+
+## Workflow (most important)
+- Work ONE roadmap commit at a time. Do not start the next until the user says "go".
+- Before writing a commit: explain what, why, what a mid-level dev would do instead, and what can go wrong.
+- **The user makes the git commits. Never run `git add` / `git commit`.** Suggest a commit message instead.
+- Every commit must build and pass all tests. Run them before saying "done".
+- After each commit: tick it in `docs/ROADMAP.md` and update "Current position".
+- Significant decisions get an ADR in `docs/adr/` (copy `0000-template.md`).
+
+## Stack
+.NET 10 (pinned in `global.json`), ASP.NET Core Minimal APIs, EF Core + PostgreSQL,
+RabbitMQ (later phase), Angular (web/), Docker Compose (deploy/).
+Tests: NUnit + FluentAssertions **7.x pinned** (v8+ is commercial; do not upgrade) + NSubstitute + Testcontainers.
+No MediatR / MassTransit (commercial licenses): use our own small dispatcher and raw RabbitMQ.Client.
+
+## Layout
+```
+src/<Module>/<Module>.{Domain,Application,Infrastructure,Api}   per business module
+src/Shared/                                                      cross-cutting building blocks
+src/Host/                                                        composition root (the only runnable API)
+tests/<Module>.{UnitTests,IntegrationTests}
+web/        Angular app
+deploy/     docker-compose, Dockerfiles
+docs/       ROADMAP.md, adr/
+```
+
+## Architecture rules
+- Modular monolith. Modules are independent: no references to another module's Domain/Infrastructure,
+  only to its public contracts. No cross-module DB joins; each module owns its schema.
+- Dependencies point inward: Domain <- Application <- Infrastructure/Api. Domain has no package dependencies.
+- Business rules live in the domain (entities/value objects), not in handlers or endpoints.
+- Expected failures return `Result<T>`; exceptions are for bugs and infrastructure faults.
+- Modules communicate through events behind `IEventBus` so the broker can be swapped in later without callers changing.
+
+## Code rules
+- Every async method takes and forwards a `CancellationToken`.
+- No `async void`, no `.Result`/`.Wait()`, no static mutable state, no `new HttpClient()` (use IHttpClientFactory).
+- Dispose what you own; DbContext is scoped; never capture scoped services in singletons.
+- Validate at the boundary (FluentValidation); the domain still protects its own invariants.
+- Never log secrets or PII. Use structured logging templates, not string interpolation.
+- Money is `decimal` with an explicit currency; time comes from `TimeProvider`, never `DateTime.Now`.
+- Nullable reference types on; warnings are errors.
+
+## Testing rules
+- Name: `Method_Scenario_ExpectedResult`. One behavior per test.
+- Unit tests for the domain (no mocks needed). Integration tests use real Postgres via Testcontainers.
+- Don't mock what we own (DbContext, our own domain). Mock only true external boundaries.
+- Every concurrency claim needs a test that fires parallel requests.
+
+## Commands
+_Filled in as they come to exist:_
+- Build: `dotnet build`
+- Test: `dotnet test`
