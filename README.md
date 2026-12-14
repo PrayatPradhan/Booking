@@ -6,6 +6,8 @@ production-grade .NET + Angular system is designed and grown.
 This repo is a learning vehicle: every commit is one concept, builds, and passes its tests.
 Read the history in order. Read the ADRs in `docs/adr/` to see *why* each decision was made.
 
+[![CI](https://github.com/PrayatPradhan/Booking/actions/workflows/ci.yml/badge.svg)](https://github.com/PrayatPradhan/Booking/actions/workflows/ci.yml)
+
 ## Stack
 - **Backend:** .NET 10, ASP.NET Core Minimal APIs, EF Core, PostgreSQL
 - **Messaging:** RabbitMQ (introduced when it earns its place, see the roadmap)
@@ -13,6 +15,14 @@ Read the history in order. Read the ADRs in `docs/adr/` to see *why* each decisi
 - **Tests:** NUnit, FluentAssertions 7.x, Testcontainers
 - **Observability:** Serilog, OpenTelemetry
 - **Infra:** Docker, Docker Compose
+
+## Continuous integration
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request: restore (with vulnerability audit),
+format check, Release build (warnings are errors), tests. Test results are uploaded as an artifact.
+
+One-time GitHub setting (a workflow file cannot do this for you): **Settings, Branches, add a rule for `main`**:
+require a pull request, require the status check **`build-test`** to pass, and block force pushes.
+Until that is on, CI reports problems but nothing stops a broken commit reaching `main`.
 
 ## Where to look
 | Path | What |

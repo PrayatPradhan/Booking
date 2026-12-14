@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current position:** Commit 4 done (awaiting user commit). Next: Commit 5.
+**Current position:** Commit 5 done (awaiting user commit; first CI run still to be observed on GitHub). Next: Commit 6.
 
 Rules: one concept per commit; each builds and passes tests; the user commits.
 Plans change: if a commit is too big we split it, and we add what we discover.
@@ -14,7 +14,7 @@ Plans change: if a commit is too big we split it, and we add what we discover.
   Why: concurrency is a design problem, not a coding trick. Pick the strategy before the code.
 - [x] 4. `build: solution layout, global.json, Directory.Build.props, analyzers, warnings-as-errors`
   Why: quality gates are cheapest on an empty codebase.
-- [ ] 5. `ci: GitHub Actions build and test pipeline`
+- [x] 5. `ci: GitHub Actions build and test pipeline`
   Why: if it isn't built and tested automatically, it isn't really tested.
 
 ## Phase 1: Shared building blocks

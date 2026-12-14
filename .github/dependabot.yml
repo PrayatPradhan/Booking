@@ -1,0 +1,25 @@
+version: 2
+
+updates:
+  # NuGet: versions live in Directory.Packages.props (central package management).
+  - package-ecosystem: nuget
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # FluentAssertions 8+ requires a paid commercial license. Stay on 7.x (ADR-0003).
+      - dependency-name: FluentAssertions
+        update-types: ["version-update:semver-major"]
+
+  # Keeps the SHA-pinned actions in .github/workflows current.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

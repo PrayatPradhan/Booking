@@ -62,3 +62,5 @@ docs/       ROADMAP.md, adr/
 - Test: `dotnet test`
 - Architecture rules only: `dotnet test tests/Ticketing.Architecture.Tests`
 - Run the API: `dotnet run --project src/Host/Ticketing.Host`
+- Format check (also run by CI): `dotnet format whitespace Ticketing.slnx --verify-no-changes`; fix with the same command without the flag
+- CI (`.github/workflows/ci.yml`) must stay equivalent to the local commands above. Actions are pinned to commit SHAs with a version comment; never switch them to floating tags.
