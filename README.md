@@ -22,4 +22,10 @@ Read the history in order. Read the ADRs in `docs/adr/` to see *why* each decisi
 | `CLAUDE.md` | Conventions and rules for AI-assisted work on this repo |
 
 ## Getting started
-_Filled in as the project takes shape (see commit 4 onward)._
+Prerequisites: .NET SDK 10 (pinned by `global.json`), Docker (from commit 12), Node (from commit 39).
+
+```powershell
+dotnet build      # warnings are errors
+dotnet test       # unit + architecture tests
+dotnet run --project src/Host/Ticketing.Host
+```

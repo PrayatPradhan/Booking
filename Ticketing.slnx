@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Host/Ticketing.Host/Ticketing.Host.csproj" />
+    <Project Path="src/Shared/Ticketing.Shared/Ticketing.Shared.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Ticketing.Architecture.Tests/Ticketing.Architecture.Tests.csproj" />
+  </Folder>
+</Solution>

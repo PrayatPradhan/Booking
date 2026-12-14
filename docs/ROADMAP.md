@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current position:** Commit 3 done (awaiting user commit). Next: Commit 4.
+**Current position:** Commit 4 done (awaiting user commit). Next: Commit 5.
 
 Rules: one concept per commit; each builds and passes tests; the user commits.
 Plans change: if a commit is too big we split it, and we add what we discover.
@@ -12,7 +12,7 @@ Plans change: if a commit is too big we split it, and we add what we discover.
   Why: boundaries are the hardest thing to change later; decide them while it's free.
 - [x] 3. `docs: domain model, seat/reservation state machines, ADR-0002 (DB and concurrency strategy)`
   Why: concurrency is a design problem, not a coding trick. Pick the strategy before the code.
-- [ ] 4. `build: solution layout, global.json, Directory.Build.props, analyzers, warnings-as-errors`
+- [x] 4. `build: solution layout, global.json, Directory.Build.props, analyzers, warnings-as-errors`
   Why: quality gates are cheapest on an empty codebase.
 - [ ] 5. `ci: GitHub Actions build and test pipeline`
   Why: if it isn't built and tested automatically, it isn't really tested.

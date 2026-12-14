@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Cross-cutting building blocks only. Must NOT contain business concepts (see docs/02-bounded-contexts.md). -->
+
+</Project>

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="NetArchTest.Rules" />
+  </ItemGroup>
+
+  <!--
+    EVERY project under src/ must be referenced here, otherwise its assembly is not loaded and its
+    boundaries are not checked. The test 'EverySourceProject_IsCoveredByTheArchitectureTests' fails if one is missing.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Shared\Ticketing.Shared\Ticketing.Shared.csproj" />
+    <ProjectReference Include="..\..\src\Host\Ticketing.Host\Ticketing.Host.csproj" />
+  </ItemGroup>
+
+</Project>

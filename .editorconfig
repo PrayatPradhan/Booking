@@ -85,9 +85,13 @@ dotnet_naming_style.pascal_case.capitalization = pascal_case
 dotnet_naming_style.ends_with_async.required_suffix = Async
 dotnet_naming_style.ends_with_async.capitalization = pascal_case
 
-# ---------------- Analyzer severities (tighten in commit 4) ----------------
+# ---------------- Analyzer severities ----------------
+# The naming rules above are only ENFORCED BY THE BUILD when this is set explicitly (verified in commit 4).
+dotnet_diagnostic.IDE1006.severity = warning
 # CA2007 (ConfigureAwait) is noise in ASP.NET Core apps: no SynchronizationContext.
 dotnet_diagnostic.CA2007.severity = none
+# CA1716 flags names that clash with Visual Basic keywords (e.g. namespace '...Shared'). We ship C# only.
+dotnet_diagnostic.CA1716.severity = none
 # Test method names use underscores: Method_Scenario_Expected
 [tests/**/*.cs]
 dotnet_diagnostic.CA1707.severity = none

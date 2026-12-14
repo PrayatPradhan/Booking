@@ -14,15 +14,19 @@ Event ticket booking platform, built commit by commit as a teaching project
 ## Stack
 .NET 10 (pinned in `global.json`), ASP.NET Core Minimal APIs, EF Core + PostgreSQL,
 RabbitMQ (later phase), Angular (web/), Docker Compose (deploy/).
-Tests: NUnit + FluentAssertions **7.x pinned** (v8+ is commercial; do not upgrade) + NSubstitute + Testcontainers.
+Tests: NUnit 4.6.1 + FluentAssertions **7.2.2 pinned** (v8+ is commercial; do not upgrade) + NSubstitute + Testcontainers (ADR-0003).
+Package versions live ONLY in `Directory.Packages.props` (central package management); csproj files never carry a `Version`.
 No MediatR / MassTransit (commercial licenses): use our own small dispatcher and raw RabbitMQ.Client.
 
 ## Layout
 ```
-src/<Module>/<Module>.{Domain,Application,Infrastructure,Api}   per business module
-src/Shared/                                                      cross-cutting building blocks
-src/Host/                                                        composition root (the only runnable API)
-tests/<Module>.{UnitTests,IntegrationTests}
+src/<Module>/Ticketing.<Module>.{Domain,Application,Infrastructure,Api,Contracts}   per business module
+      Contracts = integration events + public interfaces; the ONLY project other modules may reference
+src/Shared/Ticketing.Shared/                                     cross-cutting building blocks (no business concepts)
+src/Host/Ticketing.Host/                                         composition root (the only runnable API)
+tests/Ticketing.<Module>.{UnitTests,IntegrationTests}, tests/Ticketing.Architecture.Tests
+(assembly name == root namespace == project name. Every new src project must be referenced by Ticketing.Architecture.Tests.)
+Solution file: `Ticketing.slnx` (new .NET 10 format). Add projects with `dotnet sln add <csproj> -s src|tests`.
 web/        Angular app
 deploy/     docker-compose, Dockerfiles
 docs/       ROADMAP.md, adr/
@@ -54,6 +58,7 @@ docs/       ROADMAP.md, adr/
 - Every concurrency claim needs a test that fires parallel requests.
 
 ## Commands
-_Filled in as they come to exist:_
-- Build: `dotnet build`
+- Build: `dotnet build` (warnings are errors; a clean build is a precondition for every commit)
 - Test: `dotnet test`
+- Architecture rules only: `dotnet test tests/Ticketing.Architecture.Tests`
+- Run the API: `dotnet run --project src/Host/Ticketing.Host`
