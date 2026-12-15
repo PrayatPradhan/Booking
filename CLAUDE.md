@@ -51,6 +51,14 @@ docs/       ROADMAP.md, adr/
 - Domain model, state machines and where each invariant is enforced: `docs/03-domain-model.md`. Seat claiming uses one atomic conditional UPDATE with `SKIP LOCKED` (ADR-0002); never add app-level seat locks or blocking row locks.
 - Nullable reference types on; warnings are errors.
 
+## Failure model (src/Shared, commit 6)
+- Expected failure => return `Result` / `Result<T>` with an `Error` (`Error.NotFound/Conflict/Validation/...("Module.Thing.Reason", "message")`).
+  Error codes are stable API: `Module.Aggregate.Reason`. Never put secrets/PII in codes or descriptions.
+- Bug or infrastructure fault => throw. `Guard` / BCL `ThrowIf*` helpers are for programmer errors, never for user input.
+- `Error.Type` is business-level and knows nothing about HTTP; the Host maps it to status codes (commit 10).
+- Never read `.Value` / `.Error` without checking `IsSuccess` / `IsFailure` (they throw by design). Prefer `Match`, `Map`, `Bind`.
+- Prefer built-in `ArgumentNullException.ThrowIfNull` etc.; add to `Guard` only what the BCL lacks.
+
 ## Testing rules
 - Name: `Method_Scenario_ExpectedResult`. One behavior per test.
 - Unit tests for the domain (no mocks needed). Integration tests use real Postgres via Testcontainers.

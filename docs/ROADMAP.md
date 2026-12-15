@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current position:** Commit 5 done (awaiting user commit; first CI run still to be observed on GitHub). Next: Commit 6.
+**Current position:** Commit 6 done (awaiting user commit). Next: Commit 7.
 
 Rules: one concept per commit; each builds and passes tests; the user commits.
 Plans change: if a commit is too big we split it, and we add what we discover.
@@ -18,7 +18,7 @@ Plans change: if a commit is too big we split it, and we add what we discover.
   Why: if it isn't built and tested automatically, it isn't really tested.
 
 ## Phase 1: Shared building blocks
-- [ ] 6. `feat(shared): Result<T>, Error types, Guard clauses`
+- [x] 6. `feat(shared): Result<T>, Error types, Guard clauses`
   Why: a consistent failure model prevents exceptions-as-control-flow.
 - [ ] 7. `feat(shared): domain base types (Entity, AggregateRoot, ValueObject, IDomainEvent)`
   Why: aggregates define consistency boundaries.

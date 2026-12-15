@@ -5,5 +5,6 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Ticketing.Architecture.Tests/Ticketing.Architecture.Tests.csproj" />
+    <Project Path="tests/Ticketing.Shared.UnitTests/Ticketing.Shared.UnitTests.csproj" />
   </Folder>
 </Solution>
