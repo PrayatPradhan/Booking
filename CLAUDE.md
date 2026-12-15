@@ -61,6 +61,14 @@ docs/       ROADMAP.md, adr/
 - Never read `.Value` / `.Error` without checking `IsSuccess` / `IsFailure` (they throw by design). Prefer `Match`, `Map`, `Bind`.
 - Prefer built-in `ArgumentNullException.ThrowIfNull` etc.; add to `Guard` only what the BCL lacks.
 
+## Domain modelling (src/Shared/Domain, commit 7)
+- Entities derive `Entity<TId>`; aggregate roots derive `AggregateRoot<TId>`. Ids are strongly typed `readonly record struct XxxId(Guid Value)`; default ids are rejected.
+- Value objects are `sealed record`s with a private validating constructor, get-only properties and factories (ADR-0004). No ValueObject base class.
+- Aggregates raise domain events with `Raise(...)`; infrastructure collects them with `PullDomainEvents()` after a successful save. Never publish from inside the domain.
+- Domain methods take the current time as a parameter (`DateTimeOffset now`, UTC); the application layer supplies it from `TimeProvider`.
+- Domain events stay in a module; cross-module facts are separate integration events in `*.Contracts`.
+- Aggregates are not thread-safe: one instance per unit of work, never shared across threads.
+
 ## Testing rules
 - Name: `Method_Scenario_ExpectedResult`. One behavior per test.
 - Unit tests for the domain (no mocks needed). Integration tests use real Postgres via Testcontainers.

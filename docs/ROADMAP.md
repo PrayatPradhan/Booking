@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current position:** Commit 6 done (awaiting user commit). Next: Commit 7.
+**Current position:** Commit 7 done (awaiting user commit). Next: Commit 8.
 
 Rules: one concept per commit; each builds and passes tests; the user commits.
 Plans change: if a commit is too big we split it, and we add what we discover.
@@ -20,7 +20,7 @@ Plans change: if a commit is too big we split it, and we add what we discover.
 ## Phase 1: Shared building blocks
 - [x] 6. `feat(shared): Result<T>, Error types, Guard clauses`
   Why: a consistent failure model prevents exceptions-as-control-flow.
-- [ ] 7. `feat(shared): domain base types (Entity, AggregateRoot, ValueObject, IDomainEvent)`
+- [x] 7. `feat(shared): domain base types (Entity, AggregateRoot, DomainEvent)` (ValueObject dropped in favour of records, see ADR-0004)
   Why: aggregates define consistency boundaries.
 - [ ] 8. `feat(shared): command/query dispatcher with pipeline behaviors`
   Why: understand what a mediator really is, and get a place for cross-cutting concerns.

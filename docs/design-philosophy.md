@@ -113,3 +113,8 @@ ways to do one thing, and every reader wonders which is right.
 | 4 | A gate you have never seen fail is a hope, not a control: prove quality gates by breaking them |
 | 4 | Guard against silent holes: a rule that checks nothing looks like safety |
 | 6 | Make invalid states unrepresentable; fail fast; YAGNI; one obvious way (sections above) |
+| 7 | **Question the plan.** A roadmap item (`ValueObject` base class) was dropped because a language feature (records) already does the job; record the deviation in an ADR |
+| 7 | **Make the safe way the only way:** `PullDomainEvents()` (get-and-clear in one step) instead of a `Get` + `Clear` pair people forget |
+| 7 | **Identity vs value:** entities are equal by *type + id*; values by their fields. Two different types sharing a raw id are not the same thing |
+| 7 | **Inject time, don't read it:** domain methods take `now` as a parameter, so tests are deterministic and the domain stays pure |
+| 7 | A compiler warning on a test (`x == x`) is the language telling you the test is not testing what you think |
