@@ -29,6 +29,7 @@ Until that is on, CI reports problems but nothing stops a broken commit reaching
 |---|---|
 | `docs/ROADMAP.md` | The full commit plan and current position |
 | `docs/adr/` | Architecture Decision Records |
+| `docs/design-philosophy.md` | How to think about designing a class: principles, questions, checklist |
 | `CLAUDE.md` | Conventions and rules for AI-assisted work on this repo |
 
 ## Getting started

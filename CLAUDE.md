@@ -10,6 +10,8 @@ Event ticket booking platform, built commit by commit as a teaching project
 - Every commit must build and pass all tests. Run them before saying "done".
 - After each commit: tick it in `docs/ROADMAP.md` and update "Current position".
 - Significant decisions get an ADR in `docs/adr/` (copy `0000-template.md`).
+- After each commit, append the principle it taught to the log at the bottom of `docs/design-philosophy.md`
+  (and add a section if it is a new idea). When explaining a design, use that doc's five questions and its junior-friendly tone.
 
 ## Stack
 .NET 10 (pinned in `global.json`), ASP.NET Core Minimal APIs, EF Core + PostgreSQL,
